@@ -6,9 +6,44 @@
 </description>
     <link>https://blog.zanstra.com/</link>
     <atom:link href="https://blog.zanstra.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Tue, 22 Sep 2026 08:52:46 +0200</pubDate>
-    <lastBuildDate>Tue, 22 Sep 2026 08:52:46 +0200</lastBuildDate>
+    <pubDate>Fri, 04 Dec 2026 11:23:15 +0100</pubDate>
+    <lastBuildDate>Fri, 04 Dec 2026 11:23:15 +0100</lastBuildDate>
     <generator>Jekyll v4.4.1</generator>
+      <item>
+        <title>Taming Unwanted Firefox Messages on Mac OS X</title>
+        <description>
+          &lt;p&gt;I use Firefox occasionally on my Mac for some websites where Safari doesn’t cut it. Some sites have render problems and/or sluggish JavaScript. Yesterday I came across a blog article &lt;a href=&quot;https://social.vasilis.nl/@vasilis/117724295549606046&quot;&gt;by Vasilis&lt;/a&gt; on &lt;a href=&quot;https://vasilis.nl/nerd/2026/taming-unwanted-firefox-messages/&quot;&gt;Taming unwanted Firefox messages&lt;/a&gt;. He doesn’t mention it, but these instructions are obviously specific to Linux. So I thought of translating these instructions for Firefox users on Mac OS X.&lt;/p&gt;
+
+&lt;p&gt;Turns out there is a technical reason why JSON doesn’t work. They implemented a system based on &lt;a href=&quot;https://firefox-admin-docs.mozilla.org/guides/policies-configuration/#configuring-firefox-on-macos&quot;&gt;Mac OS X’s native &lt;em&gt;defaults&lt;/em&gt; system&lt;/a&gt; instead. There is also &lt;a href=&quot;https://firefox-admin-docs.mozilla.org/reference/policies/&quot;&gt;documentation on all policy options&lt;/a&gt;. My use-case is different from Vasilis’, because I use Firefox interactive. So The lines I ran from the terminal are, to stop the nagging (I put remarks for the settings I didn’t want):&lt;/p&gt;
+
+&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;set_firefox&lt;span class=&quot;o&quot;&gt;()&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;{&lt;/span&gt;
+  &lt;span class=&quot;nb&quot;&gt;sudo &lt;/span&gt;defaults write /Library/Preferences/org.mozilla.firefox &lt;span class=&quot;nv&quot;&gt;$1&lt;/span&gt; &lt;span class=&quot;nt&quot;&gt;-bool&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;$2&lt;/span&gt;
+&lt;span class=&quot;o&quot;&gt;}&lt;/span&gt;
+&lt;span class=&quot;c&quot;&gt;### First enable policies&lt;/span&gt;
+set_firefox EnterprisePoliciesEnabled TRUE
+
+&lt;span class=&quot;c&quot;&gt;#set_firefox DisableProfileRefresh TRUE&lt;/span&gt;
+set_firefox UserMessaging__ExtensionRecommendations FALSE
+set_firefox UserMessaging__FeatureRecommendations FALSE
+set_firefox UserMessaging__UrlbarInterventions FALSE
+set_firefox UserMessaging__SkipOnboarding TRUE
+set_firefox UserMessaging__MoreFromMozilla FALSE
+set_firefox UserMessaging__FirefoxLabs FALSE
+&lt;span class=&quot;c&quot;&gt;#set_firefox UserMessaging__Locked TRUE&lt;/span&gt;
+set_firefox IPProtectionAvailable FALSE
+&lt;span class=&quot;c&quot;&gt;#set_firefox DisableAppUpdate TRUE&lt;/span&gt;
+&lt;span class=&quot;c&quot;&gt;#set_firefox TranslateEnabled FALSE&lt;/span&gt;
+
+&lt;span class=&quot;c&quot;&gt;### Remove function from environment again&lt;/span&gt;
+&lt;span class=&quot;nb&quot;&gt;unset&lt;/span&gt; &lt;span class=&quot;nt&quot;&gt;-f&lt;/span&gt; set_firefox
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+        </description>
+        <pubDate>Fri, 04 Dec 2026 00:00:00 +0100</pubDate>
+        <link>https://blog.zanstra.com/ict/2026/12/04/taming-unwanted-firefox-messages-on-mac-os-x.html</link>
+        <guid isPermaLink="true">https://blog.zanstra.com/ict/2026/12/04/taming-unwanted-firefox-messages-on-mac-os-x.html</guid>
+        <category>ICT</category>
+      </item>
       <item>
         <title>Introducing the PySQLe-Library</title>
         <description>
@@ -16,15 +51,15 @@
 
 &lt;p&gt;What if you could link a Python function to a SQL query in some way? That’s exactly why I made &lt;strong&gt;PySQLe&lt;/strong&gt;. Let me demonstrate how this works:&lt;/p&gt;
 
-&lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;pysqle&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PysqleModule&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;one&lt;/span&gt;
+&lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;nn&quot;&gt;pysqle&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;PysqleModule&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;one&lt;/span&gt;
 
 &lt;span class=&quot;k&quot;&gt;class&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;MyQueries&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;PysqleModule&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;
-    &lt;span class=&quot;nd&quot;&gt;@one&lt;/span&gt;
-    &lt;span class=&quot;k&quot;&gt;def&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;find_user&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;self&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;user_id&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;
-        &lt;span class=&quot;k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;sh&quot;&gt;&quot;&quot;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;select * from users where user_id = :user_id&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&quot;&quot;&lt;/span&gt;
+    &lt;span class=&quot;o&quot;&gt;@&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;one&lt;/span&gt;
+    &lt;span class=&quot;k&quot;&gt;def&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;find_user&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;bp&quot;&gt;self&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;user_id&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;
+        &lt;span class=&quot;k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;select * from users where user_id = :user_id&quot;&quot;&quot;&lt;/span&gt;
 
-&lt;span class=&quot;n&quot;&gt;queries&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;nc&quot;&gt;MyQueries&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;sqlite:///foo.db&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-&lt;span class=&quot;n&quot;&gt;user&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;queries&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;find_user&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;user_id&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;666&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;queries&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;MyQueries&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&quot;sqlite:///foo.db&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;user&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;queries&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;find_user&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;user_id&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;666&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 
 &lt;p&gt;First you create a class (&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;MyQueries&lt;/code&gt;) and subclassing it from the &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;PysqleModule&lt;/code&gt;-class. Then you define a query by writing a method (&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;find_user&lt;/code&gt;). This method can have arguments, which will be passed to the database when executing the queries. The query-method itself should returns the SQL query as a string. Finally, you decorate the class with one of the supplied query-decorators. That is where the magic happens: &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;@one&lt;/code&gt; will take care of executing the SQL when the method is called, and will return the expected results.&lt;/p&gt;
@@ -35,22 +70,22 @@
 
 &lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;    &lt;span class=&quot;c1&quot;&gt;# ...
 &lt;/span&gt;    &lt;span class=&quot;c1&quot;&gt;# Omited class definition, assuming extending the class MyQueries from above
-&lt;/span&gt;    &lt;span class=&quot;nd&quot;&gt;@many&lt;/span&gt;
-    &lt;span class=&quot;k&quot;&gt;def&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;get_users&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;self&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;category_filter&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;Optional&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;nb&quot;&gt;str&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;]&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;bp&quot;&gt;None&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;
-        &lt;span class=&quot;k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;sh&quot;&gt;&quot;&quot;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;select * from users 
+&lt;/span&gt;    &lt;span class=&quot;o&quot;&gt;@&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;many&lt;/span&gt;
+    &lt;span class=&quot;k&quot;&gt;def&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;get_users&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;bp&quot;&gt;self&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;category_filter&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;Optional&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;nb&quot;&gt;str&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;]&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;bp&quot;&gt;None&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;
+        &lt;span class=&quot;k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;select * from users 
                    where :category_filter is null 
-                      or :category_filter = category&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&quot;&quot;&lt;/span&gt;
+                      or :category_filter = category&quot;&quot;&quot;&lt;/span&gt;
 
-    &lt;span class=&quot;nd&quot;&gt;@scalar&lt;/span&gt;
-    &lt;span class=&quot;k&quot;&gt;def&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;get_username&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;self&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;user_id&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;nb&quot;&gt;int&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;
-        &lt;span class=&quot;k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;sh&quot;&gt;&quot;&quot;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;select username from users 
-                  where user_id = :user_id&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&quot;&quot;&lt;/span&gt;
+    &lt;span class=&quot;o&quot;&gt;@&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;scalar&lt;/span&gt;
+    &lt;span class=&quot;k&quot;&gt;def&lt;/span&gt; &lt;span class=&quot;nf&quot;&gt;get_username&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;bp&quot;&gt;self&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;user_id&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;nb&quot;&gt;int&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;
+        &lt;span class=&quot;k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&quot;&quot;&quot;select username from users 
+                  where user_id = :user_id&quot;&quot;&quot;&lt;/span&gt;
 
 &lt;span class=&quot;c1&quot;&gt;# ...
 &lt;/span&gt;
-&lt;span class=&quot;n&quot;&gt;all_users&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;queries&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;get_users&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;()&lt;/span&gt;
-&lt;span class=&quot;n&quot;&gt;admin_users&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;queries&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;get_users&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;category_filter&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&apos;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;admin&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&apos;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
-&lt;span class=&quot;n&quot;&gt;name&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;queries&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;get_username&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;user_id&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;666&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;all_users&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;queries&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;get_users&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;()&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;admin_users&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;queries&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;get_users&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;category_filter&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;&apos;admin&apos;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;name&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;queries&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;get_username&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;user_id&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;666&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
 
 &lt;p&gt;The &lt;a href=&quot;https://codeberg.org/doekman/PySQLe/&quot;&gt;repository can be found at Codeberg&lt;/a&gt;. The library itself has been &lt;a href=&quot;https://pypi.org/project/pysqle/&quot;&gt;published to PyPI.org&lt;/a&gt;, and can be installed via &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;pip install pysqle&lt;/code&gt; or equivalent. The repo contains some documentation: an &lt;a href=&quot;https://codeberg.org/doekman/PySQLe/src/branch/main/doc/overview.md&quot;&gt;overview with some more examples&lt;/a&gt;, and there is &lt;a href=&quot;https://codeberg.org/doekman/PySQLe/src/branch/main/doc/guide.md&quot;&gt;the complete guide&lt;/a&gt;.&lt;/p&gt;
@@ -2313,54 +2348,6 @@ function isCommonYear(year) {
         <link>https://blog.zanstra.com/2017/04/30/JSON-the-game-nr1.html</link>
         <guid isPermaLink="true">https://blog.zanstra.com/2017/04/30/JSON-the-game-nr1.html</guid>
         <category>game</category>
-      </item>
-      <item>
-        <title>Only my warnings</title>
-        <description>
-          &lt;p&gt;Don’t you hate to be put in a situation like the following?&lt;/p&gt;
-
-&lt;blockquote&gt;
-  &lt;p&gt;You are assigned by your company to add some functionality to some software at
-some client. The client has standards and practices in place stating you can’t checkin code that produces warnings, only to find
-out that a clean checkout produces loads of warnings when building!&lt;/p&gt;
-
-  &lt;p&gt;But you can’t fix &lt;span style=&quot;font-style:normal&quot;&gt;😢&lt;/span&gt; those warnings. You, the super star programmer™ (whose boss is getting
-paid big dollars for high quality, virtually bug-free software), cannot get rid of those pesky lines of inability…&lt;/p&gt;
-
-  &lt;p&gt;For starters, why judge those warnings in the first place. You’re just the new guy, you don’t want to get into any trouble. Also, 
-by solving warnings, you may introduce new bugs (even though you’re super competent, after all creating bugs is just a matter of probability). 
-Nobody wants that! And finally, you’re a professional. The client is only paying for the new functionality, not for you to clean
-up the place. And about your collegues, you don’t want to hurt anyones feelings. 
-So in short: the man says no. No way fixing those warnings, José!&lt;/p&gt;
-&lt;/blockquote&gt;
-
-&lt;p&gt;Situations like these inspired us to envision a new kind of solution to those issues at hand. Let me introduce to you, without further ado, the Visual Studio extension &lt;strong&gt;Only My Warnings&lt;/strong&gt;.&lt;/p&gt;
-
-&lt;p&gt;When your solution is under source control a new list button is added to the Error List pane, with the options &lt;em&gt;All&lt;/em&gt;, &lt;em&gt;Only Mine&lt;/em&gt; and &lt;em&gt;Local Only&lt;/em&gt;. 
-With the option &lt;em&gt;Local Only&lt;/em&gt; selected, the pane will only show errors, warnings and messages caused by local changes, i.e. by you!
-All other messages are hidden, so you don’t have to deal with them. Victory!&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/images/Only-my-warnings_error-list.png&quot; alt=&quot;screen shot&quot; title=&quot;Error List window from Visual Studio 2015 Community Edition&quot; /&gt;&lt;/p&gt;
-
-&lt;p&gt;The extension doesn’t get in the way; it only adds this one list button.
-When selecting &lt;em&gt;Only Mine&lt;/em&gt;-option, the tool will gather all messages from your checkins, and show only the messages caused by you. 
-And it follows branches, so you can focus at the feature that is imporant at any given moment.&lt;/p&gt;
-
-&lt;p&gt;Now you can be productive, and still have a chat with your collegues without having an argument! While using this extension, you
-will contribute to your team’s productivity. You will be a team productivity enabler! That’s how 10× developers are bred!
-In a way, &lt;em&gt;only my warnings&lt;/em&gt; contributes to world peace.&lt;/p&gt;
-
-&lt;p&gt;For now, the extension is still in its early alpha phase. If you want to participate in the beta-program, or want to get notified
-when the extention will be released to the Visual Studio Gallery, please 
-&lt;a href=&quot;https://docs.google.com/forms/d/e/1FAIpQLScMYh6JqrQn-dEA8hzIGJdJsV5-9ufCuTkfczPeXlBjNoB7KA/viewform&quot;&gt;fill out this form&lt;/a&gt;.&lt;/p&gt;
-
-&lt;p&gt;(this is a blog post in the series: I’m perfect, communicate better with tools)&lt;/p&gt;
-
-        </description>
-        <pubDate>Thu, 08 Sep 2016 00:00:00 +0200</pubDate>
-        <link>https://blog.zanstra.com/2016/09/08/Only-my-warnings.html</link>
-        <guid isPermaLink="true">https://blog.zanstra.com/2016/09/08/Only-my-warnings.html</guid>
-        <category>tools</category>
       </item>
   </channel>
 </rss>
