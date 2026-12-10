@@ -171,7 +171,8 @@ This was a big release, and I hope you are going to checkout [PySQLe on Codeberg
 
 <!-- 
 
-* Announced on [Mastodon]()
+* Announced on [Mastodon](https://mastodon.nl/@doekman/117763171854223427)
+* Plugged at: https://github.com/mcfunley/pugsql/issues/85
 * Cross posted to [dev.to]()
 
 -->
