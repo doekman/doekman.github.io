@@ -4,7 +4,7 @@ title: "Introducing the PySQLe-Library"
 description: "With PySQLe you can easily write parameterized SQL queries in Python, and run it against any SQLAlchemy-supported database."
 date: 2026-09-20
 author: Doeke Zanstra
-category: ICT
+category: PySQLe
 ---
 
 I've been using the excellent [PugSQL library][pugsql] for some years now. It's very easy to use: just annotate your SQL queries in a text-file with a name, result-type and parameters; then load the sql file with a PugSQL module and you can run queries by calling a method with the name of the query. The calling in Python is handled by the `__call__`-method of the module. While this is elegant by itself, you don't get to have all the standard goodness you get by using Python's native function definitions.
