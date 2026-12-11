@@ -16,6 +16,7 @@ description: > #
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://blog.zanstra.com" # the base hostname & protocol for your site
 twitter_username: doekezanstra
+codeberg_username: doekman
 github_username:  doekman
 keybase_username: doekman
 

@@ -7,7 +7,7 @@
     <div class="footer-col-wrapper">
       <div class="footer-col footer-col-1">
         <ul class="contact-list">
-          <li>
+          <li title="Mastodon">
             <span class="icon icon--mastodon">{% include mastodon-svgrepo-com.svg %}</span>
             <a rel="me" href="https://mastodon.nl/@doekman">@doekman</a>
           </li>
@@ -19,13 +19,18 @@
           {% endif %}
           {% endcomment %}
           {% if site.github_username %}
-          <li>
+          <li title="GitHub">
             {% include icon-github.html username=site.github_username %}
           </li>
           {% endif %}
           {% if site.keybase_username %}
-          <li>
+          <li title="Keybase">
             {% include icon-keybase.html username=site.keybase_username %}
+          </li>
+          {% endif %}
+          {% if site.codeberg_username %}
+          <li title="Codeberg">
+            {% include icon-codeberg.html username=site.codeberg_username %}
           </li>
           {% endif %}
           {% comment %}<li>

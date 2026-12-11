@@ -32,3 +32,10 @@ set_firefox IPProtectionAvailable FALSE
 ### Remove function from environment again
 unset -f set_firefox
 ```
+
+
+<hr>
+
+<small>Disclaimer: This design is copied from the _NewsFax_-theme of the [NetNewsWire](https://netnewswire.com ) RSS reader. </small>
+
+<link rel="stylesheet" href="/images/news_fax/stylesheet.css">
