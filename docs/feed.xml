@@ -6,8 +6,8 @@
 </description>
     <link>https://blog.zanstra.com/</link>
     <atom:link href="https://blog.zanstra.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Thu, 10 Dec 2026 18:21:38 +0100</pubDate>
-    <lastBuildDate>Thu, 10 Dec 2026 18:21:38 +0100</lastBuildDate>
+    <pubDate>Fri, 11 Dec 2026 12:30:25 +0100</pubDate>
+    <lastBuildDate>Fri, 11 Dec 2026 12:30:25 +0100</lastBuildDate>
     <generator>Jekyll v4.4.1</generator>
       <item>
         <title>PySQLe Gets PugSQL Support</title>
@@ -168,7 +168,8 @@
 
 &lt;!-- 
 
-* Announced on [Mastodon]()
+* Announced on [Mastodon](https://mastodon.nl/@doekman/117763171854223427)
+* Plugged at: https://github.com/mcfunley/pugsql/issues/85
 * Cross posted to [dev.to]()
 
 --&gt;
@@ -214,6 +215,13 @@ set_firefox IPProtectionAvailable FALSE
 &lt;span class=&quot;c&quot;&gt;### Remove function from environment again&lt;/span&gt;
 &lt;span class=&quot;nb&quot;&gt;unset&lt;/span&gt; &lt;span class=&quot;nt&quot;&gt;-f&lt;/span&gt; set_firefox
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;hr /&gt;
+
+&lt;p&gt;&lt;small&gt;Disclaimer: This design is copied from the &lt;em&gt;NewsFax&lt;/em&gt;-theme of the &lt;a href=&quot;https://netnewswire.com&quot;&gt;NetNewsWire&lt;/a&gt; RSS reader. &lt;/small&gt;&lt;/p&gt;
+
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/images/news_fax/stylesheet.css&quot; /&gt;
+
 
         </description>
         <pubDate>Fri, 04 Dec 2026 00:00:00 +0100</pubDate>
